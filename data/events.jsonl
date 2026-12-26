@@ -1,0 +1,2 @@
+{"timestamp":"2026-03-03T09:14:01Z","source":"synthetic auth.log","event":"SSH password failure","notes":"Fictional event; reserved documentation address."}
+{"timestamp":"2026-03-03T09:15:42Z","source":"synthetic auth.log","event":"SSH public-key authentication accepted","notes":"Fictional event; no user identity is real."}

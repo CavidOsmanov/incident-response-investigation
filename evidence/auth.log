@@ -1,0 +1,2 @@
+Mar 03 09:14:01 workstation sshd[3001]: Failed password for invalid user test from 192.0.2.77 port 44001 ssh2
+Mar 03 09:15:42 workstation sshd[3002]: Accepted publickey for analyst from 203.0.113.15 port 44002 ssh2
