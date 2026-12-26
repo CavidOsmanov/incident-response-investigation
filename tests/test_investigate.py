@@ -1,6 +1,10 @@
+import hashlib
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from investigate import load_events, sha256_file, write_manifest, write_timeline
 
@@ -10,7 +14,7 @@ class InvestigateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "evidence.bin"
             path.write_bytes(b"lab evidence")
-            self.assertEqual(sha256_file(path), "b5b9a20cd21f2a2a4d3c2a5f1d5c6e4c") if False else self.assertEqual(len(sha256_file(path)), 64)
+            self.assertEqual(sha256_file(path), hashlib.sha256(b"lab evidence").hexdigest())
 
     def test_timeline_sorts_events_and_writes_manifest(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -20,8 +24,8 @@ class InvestigateTests(unittest.TestCase):
             (evidence / "note.txt").write_text("synthetic", encoding="utf-8")
             event_file = root / "events.jsonl"
             event_file.write_text(
-                '{"timestamp":"2026-01-02T00:00:00Z","event":"later"}\\n'
-                '{"timestamp":"2026-01-01T00:00:00Z","event":"earlier"}\\n',
+                '{"timestamp":"2026-01-02T00:00:00Z","event":"later"}\n'
+                '{"timestamp":"2026-01-01T00:00:00Z","event":"earlier"}\n',
                 encoding="utf-8",
             )
             self.assertEqual([event[1]["event"] for event in load_events(event_file)], ["earlier", "later"])
